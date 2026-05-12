@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boxed With Care Quote</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f7f6; color: #223724; margin: 0; padding: 24px; }
+    .container { max-width: 720px; margin: 0 auto; background: #ffffff; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(74,74,74,0.12); }
+    .header { background: #8b4513; color: #fff; padding: 28px 32px; }
+    .header h1 { margin: 0; font-size: 2rem; }
+    .header p { margin: 8px 0 0; font-size: 0.95rem; opacity: 0.9; }
+    .section { padding: 28px 32px; border-bottom: 1px solid #f5f5f5; }
+    .section:last-of-type { border-bottom: none; }
+    .section h2 { margin: 0 0 18px; font-size: 1.15rem; color: #4a4a4a; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 12px; }
+    .label { color: #7a7a7a; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .value { color: #4a4a4a; font-size: 1rem; line-height: 1.6; }
+    .price-card { background: #f5f5f5; border: 1px solid #d3d3d3; border-radius: 16px; padding: 22px; margin-top: 18px; }
+    .price-card strong { display: block; font-size: 1.9rem; color: #8b4513; }
+    .footer { padding: 28px 32px; background: #f5f5f5; font-size: 0.95rem; color: #7a7a7a; }
+    .footer a { color: #8b4513; text-decoration: none; }
+    @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Quote for Your Move</h1>
+      <p>Boxed With Care Movers • Email: {{companyEmail}} • Phone: {{companyPhone}}</p>
+    </div>
+
+    <div class="section">
+      <h2>Quote Summary</h2>
+      <div class="row">
+        <div>
+          <div class="label">Quote Date</div>
+          <div class="value">{{quoteDate}}</div>
+        </div>
+        <div>
+          <div class="label">Quote Number</div>
+          <div class="value">{{quoteNumber}}</div>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="label">Contact Email</div>
+          <div class="value"><a href="mailto:{{companyEmail}}">{{companyEmail}}</a></div>
+        </div>
+        <div>
+          <div class="label">Contact Phone</div>
+          <div class="value"><a href="tel:{{companyPhone}}">{{companyPhone}}</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Client Information</h2>
+      <div class="row">
+        <div>
+          <div class="label">Client Name</div>
+          <div class="value">{{clientName}}</div>
+        </div>
+        <div>
+          <div class="label">Client Email</div>
+          <div class="value">{{clientEmail}}</div>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="label">Client Phone</div>
+          <div class="value">{{clientPhone}}</div>
+        </div>
+        <div>
+          <div class="label">Additional Notes</div>
+          <div class="value">{{clientNotes}}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Move Details</h2>
+      <div class="row">
+        <div>
+          <div class="label">Moving From</div>
+          <div class="value">{{movingFrom}}</div>
+        </div>
+        <div>
+          <div class="label">Moving To</div>
+          <div class="value">{{movingTo}}</div>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <div class="label">Current Floor</div>
+          <div class="value">{{currentFloorPosition}}</div>
+        </div>
+        <div>
+          <div class="label">Destination Floor</div>
+          <div class="value">{{destinationFloorPosition}}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section price-card">
+      <div class="label">Estimated Price</div>
+      <strong>{{estimatedPrice}}</strong>
+      <div class="value">This quote is valid for 14 days. Final price may vary based on actual inventory, routes, and any additional services requested.</div>
+    </div>
+
+    <div class="footer">
+      <p>Thank you for choosing Boxed With Care Movers. Please reply to this message or call us if you would like to confirm your booking.</p>
+      <p>Company email: <a href="mailto:{{companyEmail}}">{{companyEmail}}</a> • Phone: <a href="tel:{{companyPhone}}">{{companyPhone}}</a></p>
+    </div>
+  </div>
+</body>
+</html>

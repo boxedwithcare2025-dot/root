@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boxed With Care Control Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <div id="loginShell" class="login-shell">
+      <div class="login-box">
+        <p class="admin-label">Control Panel</p>
+        <h1>Boxed With Care Control Panel</h1>
+        <p class="login-note">Enter your admin username and password to access the control panel.</p>
+        <div class="form-field">
+          <label for="adminUsername">Username</label>
+          <input id="adminUsername" type="text" autocomplete="username" />
+        </div>
+        <div class="form-field">
+          <label for="adminPassword">Password</label>
+          <input id="adminPassword" type="password" autocomplete="current-password" />
+        </div>
+        <button id="loginButton" class="btn-primary">Sign In</button>
+        <p id="loginError" class="error-message"></p>
+      </div>
+    </div>
+
+    <div id="dashboardShell" class="dashboard-shell hidden">
+      <div class="dashboard-grid">
+        <aside class="admin-sidebar">
+          <div class="sidebar-brand">
+            <p class="admin-label">Control Panel</p>
+            <h2>Boxed With Care</h2>
+          </div>
+          <nav class="sidebar-nav" aria-label="Admin navigation">
+            <button class="sidebar-link active" type="button" data-section="overviewSection">Overview</button>
+            <button class="sidebar-link" type="button" data-section="heroSection">Page Copy</button>
+            <button class="sidebar-link" type="button" data-section="gallerySection">Gallery</button>
+            <button class="sidebar-link" type="button" data-section="submissionsSection">Submissions</button>
+          </nav>
+          <div class="sidebar-footer">
+            <button id="refreshButton">Refresh</button>
+            <button id="clearButton">Clear Data</button>
+            <button id="logoutButton">Logout</button>
+          </div>
+        </aside>
+
+        <main class="admin-main">
+          <header class="admin-header">
+            <div>
+              <p class="admin-label">Control Panel</p>
+              <h1>Boxed With Care Control Panel</h1>
+            </div>
+          </header>
+
+          <section id="overviewSection" class="module-section active">
+            <div class="admin-summary">
+              <div>
+                <span>Total Requests</span>
+                <strong id="submissionCount">0</strong>
+              </div>
+              <div>
+                <span>Last Request</span>
+                <strong id="lastSubmitted">—</strong>
+              </div>
+            </div>
+          </section>
+
+          <section id="heroSection" class="module-section">
+            <div class="editor-panel">
+              <div class="editor-panel-header">
+                <h2>Client page copy</h2>
+                <p>Update hero text and CTA copy on the landing page.</p>
+              </div>
+              <div class="editor-grid">
+                <div class="form-field">
+                  <label for="heroEyebrow">Hero Eyebrow</label>
+                  <input id="heroEyebrow" type="text" />
+                </div>
+                <div class="form-field">
+                  <label for="heroTitleLine1">Hero Title Line 1</label>
+                  <input id="heroTitleLine1" type="text" />
+                </div>
+                <div class="form-field">
+                  <label for="heroTitleHighlight">Hero Highlight</label>
+                  <input id="heroTitleHighlight" type="text" />
+                </div>
+                <div class="form-field">
+                  <label for="heroTitleSubtitle">Hero Subtitle</label>
+                  <input id="heroTitleSubtitle" type="text" />
+                </div>
+                <div class="form-field form-field-full">
+                  <label for="heroParagraph">Hero Paragraph</label>
+                  <textarea id="heroParagraph" rows="4"></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="heroCtaText">CTA Button Text</label>
+                  <input id="heroCtaText" type="text" />
+                </div>
+                <div class="form-field">
+                  <label for="heroPhoneText">Hero Phone Button</label>
+                  <input id="heroPhoneText" type="text" />
+                </div>
+              </div>
+              <button id="saveHeroCopyButton" class="btn-primary">Save Copy</button>
+            </div>
+          </section>
+
+          <section id="gallerySection" class="module-section">
+            <div class="editor-panel">
+              <div class="editor-panel-header">
+                <h2>Gallery editor</h2>
+                <p>Edit the gallery item images and labels.</p>
+              </div>
+              <div id="galleryEditorList" class="gallery-editor-list"></div>
+              <button id="saveGalleryButton" class="btn-primary">Save Gallery</button>
+            </div>
+          </section>
+
+          <section id="submissionsSection" class="module-section">
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Client Name</th>
+                    <th>Moving From</th>
+                    <th>Moving To</th>
+                    <th>Current Floor</th>
+                    <th>Destination Floor</th>
+                    <th>Submitted At</th>
+                  </tr>
+                </thead>
+                <tbody id="submissionsBody">
+                  <tr><td colspan="7" class="empty-state">No submissions yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <p id="adminSaveMessage" class="success-message"></p>
+        </main>
+      </div>
+    </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
